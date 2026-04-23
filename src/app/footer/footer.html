@@ -1,0 +1,68 @@
+<footer class="footer">
+
+  <!-- Parte superior -->
+  <div class="footer-top">
+    <div class="container">
+
+      <!-- Marca -->
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">🐾</span>
+          <span class="logo-text">PetCare</span>
+        </div>
+        <p class="brand-desc">
+          Somos tu aliado en el cuidado de mascotas. Profesionales apasionados que tratan a tu compañero como parte de la familia.
+        </p>
+        <div class="redes">
+          <a
+            *ngFor="let red of redes"
+            [href]="red.url"
+            class="red-link"
+            [title]="red.nombre">
+            {{ red.emoji }}
+          </a>
+        </div>
+      </div>
+
+      <!-- Links — ngFor anidado -->
+      <div class="footer-links">
+        <div class="link-group" *ngFor="let grupo of links">
+          <h4 class="group-title">{{ grupo.titulo }}</h4>
+          <ul>
+            <li *ngFor="let item of grupo.items">
+              <a href="#" class="footer-link">{{ item }}</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="newsletter">
+    <div class="newsletter-inner">
+      <div class="news-text">
+        <h4>📩 Suscríbete a nuestro boletín</h4>
+        <p>Recibe consejos de cuidado, ofertas y noticias sobre tus mascotas.</p>
+      </div>
+      <div class="news-form">
+        <input type="email" placeholder="Tu correo electrónico" />
+        <button type="button">Suscribirme</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra inferior -->
+  <div class="footer-bottom">
+    <div class="bottom-inner">
+      <p>© {{ currentYear }} PetCare. Todos los derechos reservados. Hecho con ❤️ para los amantes de las mascotas.</p>
+      <div class="badges">
+        <span class="badge">🐶 Dog Friendly</span>
+        <span class="badge">🐱 Cat Friendly</span>
+        <span class="badge">🌿 Eco Friendly</span>
+      </div>
+    </div>
+  </div>
+
+</footer>

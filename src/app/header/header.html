@@ -1,0 +1,27 @@
+<header class="header">
+  <div class="container">
+
+    <div class="logo">
+      <span class="logo-icon">🐾</span>
+      <span class="logo-text">PetCare</span>
+    </div>
+
+    <nav class="nav" [class.open]="menuOpen">
+      <a
+        *ngFor="let link of navLinks"
+        [href]="link.href"
+        class="nav-link"
+        (click)="menuOpen = false">
+        {{ link.label }}
+      </a>
+      <a href="#contacto" class="btn-nav" (click)="menuOpen = false">
+        Agendar cita
+      </a>
+    </nav>
+
+    <button class="menu-btn" (click)="toggleMenu()">
+      {{ menuOpen ? '✕' : '☰' }}
+    </button>
+
+  </div>
+</header>

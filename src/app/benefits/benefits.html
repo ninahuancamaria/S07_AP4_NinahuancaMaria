@@ -1,0 +1,52 @@
+<section class="benefits-section" id="beneficios">
+  <div class="container">
+
+    <!-- Encabezado -->
+    <div class="section-header">
+      <span class="section-badge">¿Por qué elegirnos?</span>
+      <h2 class="section-title">Beneficios que marcan la diferencia</h2>
+      <p class="section-subtitle">
+        Nos comprometemos con el bienestar de tu mascota en cada visita.
+      </p>
+    </div>
+
+    <!-- Grid de beneficios — ngFor -->
+    <div class="benefits-grid">
+      <div class="benefit-card" *ngFor="let benefit of benefits">
+        <div
+          class="benefit-icon"
+          [style.background]="benefit.bg"
+          [style.color]="benefit.color">
+          {{ benefit.icon }}
+        </div>
+        <h3 class="benefit-title">{{ benefit.title }}</h3>
+        <p class="benefit-desc">{{ benefit.description }}</p>
+      </div>
+    </div>
+
+    <!-- Banner CTA -->
+    <div class="cta-banner">
+      <div class="cta-text">
+        <h3>¿Listo para darle lo mejor a tu mascota?</h3>
+        <p>Agenda tu primera consulta hoy y recibe un 20% de descuento.</p>
+      </div>
+      <a href="#contacto" class="cta-btn">Agendar ahora →</a>
+    </div>
+
+    <!-- Testimonios — ngFor -->
+    <h3 class="testi-heading">Lo que dicen nuestros clientes 💬</h3>
+    <div class="testimonials-grid">
+      <div class="testi-card" *ngFor="let t of testimonials">
+        <div class="stars">
+          <span *ngFor="let s of getStars(t.stars)">⭐</span>
+        </div>
+        <p class="testi-comment">"{{ t.comment }}"</p>
+        <div class="testi-author">
+          <strong>{{ t.name }}</strong>
+          <span>{{ t.pet }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

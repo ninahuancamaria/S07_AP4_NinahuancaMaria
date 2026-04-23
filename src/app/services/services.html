@@ -1,0 +1,48 @@
+<section class="services-section" id="servicios">
+  <div class="container">
+
+    <!-- Encabezado -->
+    <div class="section-header">
+      <span class="section-badge">Nuestros Servicios</span>
+      <h2 class="section-title">Todo lo que tu mascota necesita</h2>
+      <p class="section-subtitle">
+        Ofrecemos atención integral con profesionales apasionados por los animales.
+      </p>
+    </div>
+
+    <!-- Grid de tarjetas — usa ngFor -->
+    <div class="services-grid">
+      <div
+        class="service-card"
+        *ngFor="let service of services"
+        (click)="openDetail(service)">
+
+        <div class="card-tag">{{ service.tag }}</div>
+        <div class="card-icon">{{ service.icon }}</div>
+        <h3 class="card-title">{{ service.title }}</h3>
+        <p class="card-desc">{{ service.description }}</p>
+        <div class="card-footer">
+          <span class="card-price">{{ service.price }}</span>
+          <span class="card-arrow">Ver más →</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal de detalle -->
+  <div class="modal-overlay" *ngIf="selectedService" (click)="closeDetail()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeDetail()">✕</button>
+      <div class="modal-icon">{{ selectedService.icon }}</div>
+      <h3 class="modal-title">{{ selectedService.title }}</h3>
+      <p class="modal-desc">{{ selectedService.description }}</p>
+      <div class="modal-price">{{ selectedService.price }}</div>
+      <a href="#contacto" class="btn-modal" (click)="closeDetail()">
+        Reservar ahora
+      </a>
+    </div>
+  </div>
+
+</section>

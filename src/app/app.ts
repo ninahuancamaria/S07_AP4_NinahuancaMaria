@@ -1,12 +1,25 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { HeaderComponent }   from './header/header';
+import { HeroComponent }     from './hero/hero';
+import { ServicesComponent } from './services/services';
+import { BenefitsComponent } from './benefits/benefits';
+import { ContactComponent }  from './contact/contact';
+import { FooterComponent }   from './footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [
+    HeaderComponent,
+    HeroComponent,
+    ServicesComponent,
+    BenefitsComponent,
+    ContactComponent,
+    FooterComponent
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('petcare');
+export class AppComponent {
+  title = 'PetCare';
 }
